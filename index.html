@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ginni Villa - Design Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 45px;
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            max-width: 800px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            line-height: 1.8;
+            color: #333;
+            font-size: 16px;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        .message strong {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        .designs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .design-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease both;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .design-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .design-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .design-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .design-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        .design-preview {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .design-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .design-card:hover .design-preview img {
+            transform: scale(1.1);
+        }
+
+        .design-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .design-badge.dark {
+            background: #000000;
+            color: #D4AF37;
+        }
+
+        .design-badge.light {
+            background: #ffffff;
+            color: #3498DB;
+        }
+
+        .design-badge.bold {
+            background: #00D9FF;
+            color: #000000;
+        }
+
+        .design-info {
+            padding: 35px;
+        }
+
+        .design-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: #999;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .design-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .design-description {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .design-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .feature-tag {
+            padding: 6px 14px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            font-weight: 300;
+            animation: fadeIn 1s ease 0.8s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 36px;
+            }
+
+            .message {
+                padding: 25px 30px;
+                font-size: 14px;
+            }
+
+            .designs-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .design-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">GINNI VILLA</h1>
+            <p class="tagline">Design Showcase</p>
+        </div>
+
+        <div class="message">
+            Hello Ginni Villa Owners! <br>
+            Happy Diwali! May this festival of lights bring you peace, prosperity, and happiness.<br>
+            Here are <strong>3 design concepts</strong> I've created for Ginni Villa. Each showcases a unique style and aesthetic. 
+            Please explore all three and <strong>let me know which one you like the most</strong>. These are design showcases, 
+            and we can <strong>customize further</strong> depending on your requirements. Click on any design to view the full website. Happy to work on your ideas and designs you have in mind to bring it to reality with Gallerina Designs.<br>
+            You can check our work on <a href="https://gallerinadesigns.com/our-projects/" target="_blank">Gallerina Designs Projects</a>.
+        </div>
+        <div class="designs-grid">
+            <!-- Design 1 -->
+            <a href="design1-cinematic.html" class="design-card">
+                <div class="design-preview">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80" alt="Cinematic Design">
+                    <div class="design-badge dark">OPTION 01</div>
+                </div>
+                <div class="design-info">
+                    <div class="design-number">DESIGN 01</div>
+                    <h2 class="design-title">Cinematic Immersive</h2>
+                    <p class="design-description">
+                        Luxurious dark theme with dramatic gold accents. Features auto-sliding hero images and elegant typography for a high-end resort feel.
+                    </p>
+                    <div class="design-features">
+                        <span class="feature-tag">Dark Theme</span>
+                        <span class="feature-tag">Gold Accents</span>
+                        <span class="feature-tag">Luxury</span>
+                        <span class="feature-tag">Dramatic</span>
+                    </div>
+                    <div class="cta-button">
+                        View Design →
+                    </div>
+                </div>
+            </a>
+
+            <!-- Design 2 -->
+            <a href="design2-minimalist.html" class="design-card">
+                <div class="design-preview">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Minimalist Design">
+                    <div class="design-badge light">OPTION 02</div>
+                </div>
+                <div class="design-info">
+                    <div class="design-number">DESIGN 02</div>
+                    <h2 class="design-title">Serene Minimalist</h2>
+                    <p class="design-description">
+                        Clean and peaceful design with generous white space. Modern card-based layout perfect for family-friendly appeal and easy navigation.
+                    </p>
+                    <div class="design-features">
+                        <span class="feature-tag">Light Theme</span>
+                        <span class="feature-tag">Minimal</span>
+                        <span class="feature-tag">Modern</span>
+                        <span class="feature-tag">Peaceful</span>
+                    </div>
+                    <div class="cta-button">
+                        View Design →
+                    </div>
+                </div>
+            </a>
+
+            <!-- Design 3 -->
+            <a href="design3-contemporary.html" class="design-card">
+                <div class="design-preview">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Contemporary Design">
+                    <div class="design-badge bold">OPTION 03</div>
+                </div>
+                <div class="design-info">
+                    <div class="design-number">DESIGN 03</div>
+                    <h2 class="design-title">Bold Contemporary</h2>
+                    <p class="design-description">
+                        Striking editorial style with electric cyan accents. Features split-screen hero, geometric shapes, and asymmetric layouts for maximum impact.
+                    </p>
+                    <div class="design-features">
+                        <span class="feature-tag">Bold</span>
+                        <span class="feature-tag">Cyan Accent</span>
+                        <span class="feature-tag">Editorial</span>
+                        <span class="feature-tag">Trendy</span>
+                    </div>
+                    <div class="cta-button">
+                        View Design →
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Gallerina Designs• Created with ❤️ </p>
+        </div>
+    </div>
+</body>
+</html>
